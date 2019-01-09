@@ -46,9 +46,7 @@
       
      
       <div class="col-sm-4">
-      <a href="{{ url('/admin/courses/generate-pdf')}}"class="btn btn-info btn mini" 
-                     onclick="return confirm('Are You sure?')">Convert to  Pdf</a>
-     
+      
      </diV>
      </div>
    
@@ -85,7 +83,7 @@
                     <th>Payment ID</th>
                     <th>User ID</th>
                     <th>Created By</th>
-                    
+                    <th>Action</th>
                     <!--<th>Cover Image</th>
                     
                     <th>updated_at</th> -->
@@ -110,7 +108,9 @@
                     <td><b>{{$order->payment_id}}</b></td>
                     <td><b><a href="{{url('/admin/view-user/'.$order->user_id)}}">{{$order->user_id}}</a></b></td>
                     <td><b>{{date('M j,Y H:i',strtotime($order->created_at))	}}</b></td>
-                   
+                    <td> <a href="{{ url('/admin/view-order/product/'.$order->id)}}"class="btn btn-info btn mini" >
+                     See Products</a>
+                    </td> 
                     </tr>
                 
                  @endforeach
